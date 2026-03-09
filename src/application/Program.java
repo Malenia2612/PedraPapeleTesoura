@@ -1,47 +1,37 @@
 package application;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import java.util.Random;
 import java.util.Scanner;
 
-import entities.Person;
-
 public class Program {
-
+	
+	public enum Move {
+		PEDRA,
+		PAPEL,
+		TESOURA;
+		
+		public boolean vence (Move outro) {
+	return (this == PEDRA && outro == TESOURA) ||
+			(this == TESOURA && outro == PAPEL) ||
+			(this == PAPEL && outro == PEDRA);
+		}
+	}
 	public static void main(String[] args) {
-		Locale.setDefault(Locale.US);
 		Scanner sc = new Scanner(System.in);
-		
-		List<Person> person = new ArrayList<>();
-		
-		System.out.println("Quantas pessoas serão cadastradas?");
-		int n = sc.nextInt();
-		
-		for (int i = 1; i <= n; i++) {
-			System.out.print("Nome da pessoa desejada: ");
-			String name = sc.next();
-			sc.nextLine();
-			System.out.print("Idade da pessoa desejada: ");
-			int yearsOld = sc.nextInt();
-					
-			Person p = new Person(name, yearsOld);
+		System.out.println("Escolha: Pedra, Papel ou Tesoura.");
+		System.out.println("Escolha: ");
+		Move jogador = Move.valueOf(sc.next().toUpperCase()); //Criei aqui um metodo para o usuario fazer a sua escolha mas também pode inserir ja direto
+		Move computador = Move.values()[new Random().nextInt(3)]; //Achei interessante esse ramdom em que o computador faça jogadas aleatorias
+		// Pode adicionar dentro do nextInt o tamanho do nosso enum usando o Move.values().length) sem precisar alterar manualmente
+		if (jogador == computador) {
+			System.out.println("Empate!!!");
 			
-			person.add(p);
-		}
-		
-		for (Person pessoa : person) {
-			System.out.println("===================");
+		} else if (jogador.vence(computador)) {
+			System.out.println("Jogador Venceu!!");
 			
-			System.out.println(pessoa);
-			System.out.println("===================");
-			System.out.println();
+		} else {
+			System.out.println("Jogador perdeu!!!");
 		}
-		System.out.println();
-		
-		
-		
-		
 		
 		sc.close();
 	}
